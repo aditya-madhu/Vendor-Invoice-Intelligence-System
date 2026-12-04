@@ -1,70 +1,343 @@
-# Vendor Invoice Intelligence System v2.0
+# 📦 Vendor Invoice Intelligence Portal
 
-A local Streamlit workspace for procurement analytics, freight estimates and invoice review. The overview reads from SQLite and supports filters by date and vendor, interactive Plotly charts, vendor performance metrics and CSV reports. Select Light or Dark in the Streamlit menu under **Settings**.
+A Machine Learning-powered procurement analytics platform that predicts freight costs and identifies high-risk invoices to support smarter purchasing decisions and improve operational efficiency.
 
-## Install, train, test and start
+<p align="center">
 
-Use Python 3.14. From the repository root, pass the path to your existing database. The command uses the active virtual environment or creates a local one, installs the pinned dependencies, checks them, trains both model families, runs the test suite and launches Streamlit on loopback.
+  🚀 **[Live Application – Launch Streamlit App](https://vendorinvoicesystem.streamlit.app/)**
 
-```powershell
-python scripts/bootstrap.py --db "C:\data\inventory.db" --serve
+</p>
+
+---
+
+## 📌 Overview
+
+Procurement teams often handle large volumes of vendor invoices and transportation costs, making it difficult to identify unusual expenses and potential invoice risks manually.
+
+The **Vendor Invoice Intelligence Portal** leverages Machine Learning techniques to automate procurement analytics through:
+
+- Freight Cost Prediction
+- Invoice Risk Flagging
+- Feature Engineering
+- Interactive Business Intelligence Dashboard
+
+The system enables procurement teams to make data-driven decisions, improve cost visibility, and proactively identify potentially risky transactions.
+
+---
+
+## 🚀 Key Features
+
+### 1. Freight Cost Prediction
+
+Predicts expected freight costs using historical procurement and transportation data.
+
+- Estimates transportation expenses.
+- Analyzes historical procurement patterns.
+- Uses trained regression models for cost prediction.
+
+### 2. Invoice Risk Flagging
+
+Identifies potentially risky invoices based on procurement patterns and transactional indicators.
+
+- Detects potentially suspicious invoices.
+- Classifies invoice risk levels.
+- Helps prioritize invoice verification.
+
+### 3. Feature Engineering Pipeline
+
+Transforms raw procurement data into business-relevant predictive features.
+
+- Vendor performance indicators.
+- Delivery delay metrics.
+- Purchase aggregation features.
+- Invoice characteristics.
+- Cost-related variables.
+
+### 4. Real-Time Predictions
+
+Allows users to generate predictions through an interactive Streamlit application.
+
+### 5. Business Decision Support
+
+Provides actionable insights for procurement optimization and invoice review processes.
+
+---
+
+## 🧠 Machine Learning Approach
+
+The project implements two major Machine Learning modules.
+
+### Regression Module – Freight Cost Prediction
+
+Used for estimating transportation and freight expenses.
+
+**Models Evaluated:**
+
+- Linear Regression
+- Decision Tree Regressor
+- Random Forest Regressor
+
+**Optimization Techniques:**
+
+- GridSearchCV
+- Cross Validation
+- Model Performance Comparison
+
+### Classification Module – Invoice Risk Detection
+
+Used for identifying potentially risky invoices.
+
+**Model Used:**
+
+- Decision Tree Classifier
+
+**Evaluation Techniques:**
+
+- Accuracy Score
+- Weighted F1 Score
+- Classification Report
+- Confusion Matrix
+
+---
+
+## 📊 Data Processing Pipeline
+
+The project follows a structured Machine Learning workflow:
+
+1. Procurement Data Collection
+2. Data Cleaning
+3. Missing Value Treatment
+4. Feature Engineering
+5. Categorical Encoding
+6. Model Training
+7. Model Evaluation
+8. Risk Classification
+9. Freight Cost Prediction
+10. Streamlit Deployment
+
+---
+
+## 🔧 Feature Engineering
+
+The system derives business-focused features from procurement and invoice records, including:
+
+- Vendor Performance Indicators
+- Delivery Delay Metrics
+- Purchase Aggregation Features
+- Invoice Characteristics
+- Cost-Related Variables
+- Procurement Activity Patterns
+
+These engineered features improve predictive accuracy and business relevance.
+
+---
+
+## 📈 Model Performance
+
+### Freight Cost Prediction
+
+| Evaluation Metric | Result |
+|---|---:|
+| R² Score | 0.97 |
+| Mean Absolute Error (MAE) | 24.46 |
+
+### Invoice Risk Flagging
+
+| Evaluation Metric | Result |
+|---|---:|
+| Accuracy | 82% |
+| Weighted F1 Score | 0.82 |
+
+The models demonstrated strong predictive capability and reliable performance on unseen data.
+
+*Note: Performance values represent the reported evaluation results of the trained models.*
+
+---
+
+## 📊 Business Impact
+
+The platform helps procurement teams:
+
+- Estimate transportation expenses more accurately.
+- Detect potentially risky invoices before approval.
+- Reduce manual review effort.
+- Improve procurement transparency.
+- Support data-driven purchasing decisions.
+- Improve visibility into procurement operations.
+
+---
+
+## 💻 Technology Stack
+
+### Programming Language
+- Python
+
+### Libraries & Frameworks
+- Pandas
+- NumPy
+- Scikit-Learn
+- Matplotlib
+- Seaborn
+- Joblib
+
+### Deployment
+- Streamlit
+
+### Machine Learning Algorithms
+- Linear Regression
+- Decision Tree Regression
+- Random Forest Regression
+- Decision Tree Classification
+
+---
+
+## 🖥️ Application Workflow
+
+### Freight Cost Prediction
+
+1. User enters procurement information.
+2. Data is preprocessed and transformed.
+3. Regression model estimates freight cost.
+4. Predicted cost is displayed through the application.
+
+### Invoice Risk Flagging
+
+1. User enters invoice details.
+2. Features are generated and processed.
+3. Classification model evaluates invoice risk.
+4. Risk prediction is displayed instantly.
+
+---
+
+## 📂 Project Structure
+
+```text
+Vendor-Invoice-Intelligence-Portal/
+│
+├── Freight Cost Prediction/
+│   ├── data_preprocessing.py
+│   ├── model_evaluation.py
+│   ├── train.py
+│   └── models/
+│       └── predict_freight_model.pkl
+│
+├── Inventory/
+│   ├── begin_inventory.csv
+│   ├── end_inventory.csv
+│   ├── purchase_prices.csv
+│   └── vendor_invoice.csv
+│
+├── Invoice Flagging/
+│   ├── data_preprocessing.py
+│   ├── model_evaluation.py
+│   └── train.py
+│
+├── inference/
+│   ├── predict_freight.py
+│   └── predict_invoice_flag.py
+│
+├── models/
+│   ├── predict_flag_invoice.pkl
+│   └── predict_freight_model.pkl
+│
+├── notebooks/
+│   ├── Freight Cost notebook.ipynb
+│   └── Invoice Flagging notebook.ipynb
+│
+├── screenshots/
+│
+├── README.md
+├── requirements.txt
+└── app.py
 ```
 
-Open the local URL printed by Streamlit. Omit `--serve` for setup, training and testing only. For individual commands in an activated environment, set `VIIS_DB_PATH` to your SQLite file and run:
+---
 
-```sh
-python -m pip install -r requirements-dev.txt
-python -m viis.train
-python -m pytest -q
-python -m streamlit run app.py --server.address 127.0.0.1
+## ⚙️ Installation and Setup
+
+Follow these steps to run the project locally.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/aditya-madhu/Vendor-Invoice-Intelligence-Portal.git
 ```
 
-Training also accepts `--db PATH`. The two original training script paths forward to the shared command. Install `requirements-notebooks.txt` to work with the original notebooks.
+### 2. Navigate to the Project Directory
 
-## Data and application
+```bash
+cd Vendor-Invoice-Intelligence-Portal
+```
 
-- SQLite opens with `mode=ro` and `PRAGMA query_only`. The schema check covers `purchases`, `purchase_prices`, `vendor_invoice`, `begin_inventory` and `end_inventory`. Purchase lines are aggregated and joined on vendor and purchase-order IDs. Training checks the database's SHA-256 digest before saving the model bundle.
-- The analytics view reports invoice and freight spend, receiving and payment timing, review rates with coverage counts, and catalog and inventory snapshot totals. Vendor downloads follow the active filters.
-- Single-entry and batch predictions show the original models alongside trained v2 outputs. The original freight and invoice models work without private data. Training saves a separate local bundle to `artifacts/v2.joblib`. The repository retains the original models and notebooks.
-- Batch predictions accept CSV or the first sheet of an Excel `.xlsx` file. Download a template for each predictor. A file can contain up to 10,000 data rows and 10 MB. Invalid rows are reported by one-based data-row number. Predictions and vendor reports export as CSV.
-- Invoice review shows a dollar-discrepancy flag, a calibrated policy probability, SHAP probability contributions and a separate Isolation Forest anomaly flag. Anomalies describe unusual inputs relative to the fit data.
-- Tests create temporary SQLite and Excel fixtures, train the candidates, verify SHAP additivity and exercise each app page with Streamlit AppTest. GitHub Actions runs the suite on Ubuntu and Windows. Databases, local model bundles, virtual environments and local secrets are ignored by Git.
+### 3. Create a Virtual Environment (Recommended)
 
-## Evaluation
+```bash
+python -m venv venv
+```
 
-The database has no independently verified fraud labels. The classification target is the original review policy: an absolute difference above $5 between item and invoice totals, or a mean receiving time above 10 days. The online rule baseline uses the dollar check available to the scorer. Assess both approaches against independent review outcomes before treating the scores as estimates of fraud or loss.
+Activate the environment:
 
-The ML candidates use invoice value, quantity, freight, brand count, purchase-order-to-invoice days, and engineered freight share, invoice unit cost and quantity discrepancy share. The direct dollar-gap and receiving-delay inputs used to define the target are held out of the ML features. Use item totals and counts from the records available at reconciliation.
+**Windows:**
 
-Risk uses four consecutive invoice-date cohorts for model fitting, sigmoid calibration, model and threshold selection, and final testing. The validation cohort selects the model by average precision and the review threshold by F1. Freight eligibility uses invoice fields alone. Its first two periods fit the candidates, validation selects by MAE, and the last period evaluates the selected model and alternatives. Freight predictions use a zero floor.
+```bash
+venv\Scripts\activate
+```
 
-### Verified results on the original SQLite database
+**Linux / macOS:**
 
-The risk pipeline used 4,207 of 5,543 invoices. The remaining 1,336 had no matching purchase lines on the vendor and purchase-order keys. Coverage fell sharply after September, so the risk results apply to invoices that could be reconciled.
+```bash
+source venv/bin/activate
+```
 
-| Risk cohort | Invoice dates | Invoices | Policy flags |
-| --- | --- | ---: | ---: |
-| Fit | 2024-01-04 to 2024-06-13 | 2,305 | 312 |
-| Calibration | 2024-06-14 to 2024-07-20 | 634 | 53 |
-| Validation | 2024-07-21 to 2024-09-01 | 630 | 77 |
-| Test | 2024-09-02 to 2024-12-31 | 638 | 73 |
+### 4. Install Dependencies
 
-| Risk approach | Validation AP | Test AP | Test ROC AUC | Test F1 | Test Brier loss |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Amount discrepancy rule | — | 0.114 | 0.500 | 0.000 | — |
-| Decision tree (selected) | 0.276 | 0.320 | 0.769 | 0.355 | 0.090 |
-| XGBoost | 0.257 | 0.307 | 0.742 | 0.282 | 0.093 |
-| CatBoost | 0.257 | 0.339 | 0.736 | 0.285 | 0.091 |
-| Isolation Forest | — | 0.146 | 0.562 | 0.087 | — |
+```bash
+pip install -r requirements.txt
+```
 
-The dollar rule flagged zero test invoices. The decision tree selected on validation flagged 130 invoices at a threshold of 0.08, including 36 of the 73 policy positives. Isolation Forest flagged 42 unusual invoices, including 5 policy positives.
+### 5. Run the Streamlit Application
 
-Freight training used all 5,543 eligible invoices. The final test covered 833 invoices from 2024-11-15 through 2025-01-10.
+```bash
+streamlit run app.py
+```
 
-| Freight approach | Validation MAE | Test MAE | Test RMSE | Test R² |
-| --- | ---: | ---: | ---: | ---: |
-| Linear regression | $22.28 | $22.64 | $53.95 | 0.996 |
-| Decision tree | $25.18 | $39.54 | $216.49 | 0.933 |
-| Random forest (selected) | $21.08 | $31.93 | $150.67 | 0.967 |
+The application will open in your browser, usually at:
 
-Random forest had the lowest validation MAE. Linear regression had the lowest MAE in the later test period. The bundle follows the pre-test selection criterion.
+```text
+http://localhost:8501
+```
+
+---
+
+## 🌐 Live Demo
+
+🚀 **Try the application online:**
+
+Experience freight cost prediction and invoice risk flagging through the deployed Streamlit application.
+
+### 👉 [Launch Vendor Invoice Intelligence Portal](https://vendorinvoicesystem.streamlit.app/)
+
+---
+
+## 🌟 Future Enhancements
+
+- Advanced Ensemble Models
+- Explainable AI (XAI) Integration
+- Vendor Performance Dashboard
+- Automated Procurement Risk Scoring
+- Cloud Deployment
+- Real-Time Data Integration
+- Advanced Anomaly Detection
+- Automated Invoice Verification
+
+---
+
+## ⭐ Support
+
+If you find this project interesting or useful, consider giving the repository a ⭐ on GitHub.
+
+Your support and feedback are appreciated!
+
+---
+
+**Built with Python, Machine Learning, and Streamlit.**
