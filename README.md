@@ -212,7 +212,7 @@ The platform helps procurement teams:
 ## 📂 Project Structure
 
 ```text
-Vendor-Invoice-Intelligence-Portal/
+Vendor-Invoice-Intelligence-System/
 │
 ├── Freight Cost Prediction/
 │   ├── data_preprocessing.py
@@ -260,13 +260,13 @@ Follow these steps to run the project locally.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/aditya-madhu/Vendor-Invoice-Intelligence-Portal.git
+git clone https://github.com/aditya-madhu/Vendor-Invoice-Intelligence-System.git
 ```
 
 ### 2. Navigate to the Project Directory
 
 ```bash
-cd Vendor-Invoice-Intelligence-Portal
+cd Vendor-Invoice-Intelligence-System
 ```
 
 ### 3. Create a Virtual Environment (Recommended)
